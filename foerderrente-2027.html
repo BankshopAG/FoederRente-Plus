@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Förderrente 2027 – Altersvorsorgedepot</title>
+<meta name="claude:search" content="Interaktive Landingpage zum staatlich geförderten Altersvorsorgedepot ab 1.1.2027. Mit drei Eingaben (Alter, Monatsbeitrag, Kinder) rechnet sie Zulagen, ein beispielhaftes Depot zum Rentenbeginn und die monatliche Auszahlung bis 85 samt 30-%-Einmalentnahme aus. Dunkelblaues Bankshop-AI-Design mit laufender Belegwand, rollenden Zählern und Lebenskurve aus Anspar- und Rentenphase. Auch Förderrente-Rechner, Riester-Nachfolger, Auszahlplan-Rechner.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: zupackend und klar, ein Berater, der Lust auf Geld vom Staat macht, ohne zu versprechen.
+   IDEA: ein Kontoauszug, auf dem der Staat mitbucht: Zulage-Belege laufen endlos über die Wand, später fließt das Geld als Rente zurück.
+   PICTURE: Belegwand im Kopf wie auf bankshop.ai, davor der Rechner; darunter eine Lebenskurve, die bis zur Rente wächst und bis 85 ausgezahlt wird.
+   COLOUR and TYPE: Bankshop-AI-Tinte #0B2542/#07182C, Blau #0B6FBF, Hellblau #5AB0F5, CTA-Orange #F29A2E; IBM Plex Sans.
+   LAYOUT: dunkle Leiste, Hero mit Titel links und Rechner rechts (mobil darunter), Lebenskurve, Laufband, Beispiele, Regeln, CTA. */
+:root{color-scheme:light;
+  --tinte:#0B2542;--tinte0:#07182C;--tinte2:#16406D;--acc:#0B6FBF;--asoft:#DCEBFA;--hb:#5AB0F5;--cta:#F29A2E;--ctafg:#1D1304;
+  --bg:#EEF2F7;--card:#fff;--card2:#F3F6FA;--line:#D3DCE8;--ink:#0F2137;--mute:#55677D;--ok:#1F7A4D;
+  --sans:"IBM Plex Sans",system-ui,"Segoe UI",Helvetica,Arial,sans-serif}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0A1420;--card:#122134;--card2:#17293F;--line:#273A52;--ink:#E7EEF6;--mute:#93A6BC;--acc:#5DB2F2;--asoft:#12365A}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0A1420;--card:#122134;--card2:#17293F;--line:#273A52;--ink:#E7EEF6;--mute:#93A6BC;--acc:#5DB2F2;--asoft:#12365A}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.6vw,40px);font-weight:700;margin-bottom:8px}
+.in{max-width:1200px;margin-inline:auto;padding-inline:max(4vw,16px)}
+section{padding-block:clamp(36px,5vw,64px)}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border:0;border-radius:12px;background:var(--cta);color:var(--ctafg);font:700 16px var(--sans);padding:12px 22px;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;white-space:nowrap}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:glanz 4s 1.5s ease-in-out infinite}
+.btn:hover{filter:brightness(1.06)}
+.btn svg{width:18px;height:18px}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}.btn.ghost::after{display:none}
+:focus-visible{outline:3px solid var(--cta);outline-offset:2px}
+
+.bar{position:sticky;top:0;z-index:30;background:var(--tinte);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.bar .in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:9px}
+.marke{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+.marke b{font-weight:700;font-size:21px;letter-spacing:-.02em;display:inline-flex;align-items:center;gap:7px}
+.marke b i{font-style:normal;font-size:.66em;background:var(--cta);color:var(--ctafg);border-radius:7px;padding:2px 7px 1px}
+.marke span{font-size:12.5px;line-height:1.3;color:#B5C9E0;border-left:1px solid rgba(255,255,255,.25);padding-left:12px}
+.bar .btn{min-height:40px;padding:8px 16px;font-size:14.5px}
+@media(max-width:560px){.marke span{display:none}}
+
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--tinte0);color:#fff;padding-block:clamp(28px,5vw,64px) clamp(32px,5vw,64px)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(80% 70% at 100% 0%,rgba(40,110,190,.32),transparent 60%),linear-gradient(100deg,rgba(7,24,44,.97) 0%,rgba(7,24,44,.85) 40%,rgba(7,24,44,.45) 75%,rgba(7,24,44,.7) 100%),linear-gradient(0deg,rgba(7,24,44,.95),transparent 25%)}
+.wand{position:absolute;z-index:-2;left:50%;top:50%;width:1500px;height:1700px;margin:-850px 0 0 -560px;display:flex;gap:18px;transform:perspective(1700px) rotateX(28deg) rotateZ(-16deg);pointer-events:none}
+.sp{flex:none;width:200px;display:flex;flex-direction:column;animation:lauf var(--t) linear infinite}
+.sp:nth-child(even){margin-top:-140px;animation-direction:reverse}
+.bl{position:relative;margin-bottom:18px;background:linear-gradient(160deg,rgba(120,170,225,.2),rgba(120,170,225,.08));border:1px solid rgba(160,200,245,.2);border-radius:4px 14px 14px 14px;padding:14px 15px 13px;color:#E4EEF9}
+.bl>i{position:absolute;left:0;bottom:100%;width:44px;height:8px;border-radius:5px 5px 0 0;background:var(--k)}
+.bl b{display:block;font-size:15.5px}
+.bl span{display:block;font-size:12.5px;color:#9FB8D2}
+.bl u{display:block;height:6px;border-radius:3px;background:rgba(160,200,245,.16);margin-top:8px}
+.bl em{position:absolute;right:-8px;top:-11px;font-style:normal;font-size:12.5px;font-weight:700;background:var(--cta);color:var(--ctafg);border-radius:99px;padding:3px 10px;box-shadow:0 6px 16px rgba(0,8,20,.45);animation:fund 8s var(--d) ease-in-out infinite both}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,440px);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:#C4D6EA;border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:5px 13px;background:rgba(255,255,255,.06)}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:#4FD28B;animation:wach 2.4s infinite}
+.drei{font-weight:700;font-size:clamp(34px,5.4vw,60px);line-height:1.04;margin:16px 0 14px;text-shadow:0 2px 20px rgba(4,14,28,.9)}
+.drei span{display:block;animation:rein .7s cubic-bezier(.2,.7,.2,1) both}
+.drei span:nth-child(2){animation-delay:.25s;color:#FFC57A}.drei span:nth-child(3){animation-delay:.5s}
+.hsub{color:#C4D6EA;font-size:clamp(16px,1.5vw,18px);max-width:48ch;margin:0 0 20px}
+.zahl{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin:0 0 22px}
+.zahl b{font-size:clamp(44px,7vw,76px);font-weight:700;letter-spacing:-.04em;line-height:.95;font-variant-numeric:tabular-nums;display:inline-block;transform-origin:left bottom}
+.zahl b.puls{animation:puls .8s ease-out}
+.zahl span{font-weight:600;line-height:1.25}.zahl small{display:block;font-weight:400;color:#9DB4CC;font-size:13px}
+.go{display:flex;flex-wrap:wrap;gap:10px}
+
+.calc{background:var(--card);color:var(--ink);border-radius:20px;padding:clamp(18px,2.4vw,24px);box-shadow:0 30px 80px rgba(0,6,16,.55);animation:rein .9s .35s cubic-bezier(.2,.7,.2,1) both}
+.calc h3{font-size:19px;margin-bottom:2px}
+.calc>p{margin:0 0 14px;color:var(--mute);font-size:14px}
+.ctl{margin-bottom:12px}
+.ctl label,.ctl .lb{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:600;font-size:15px}
+.ctl output{font-size:20px;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;height:40px;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--acc) var(--p,50%),var(--asoft) var(--p,50%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--acc) var(--p,50%),var(--asoft) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#fff;border:3px solid var(--acc);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--acc)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chips button{flex:1 1 0;min-height:44px;border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:11px;font:600 15px var(--sans);cursor:pointer;padding:6px 10px;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.sum{background:var(--tinte);color:#fff;border-radius:14px;padding:14px 16px;margin-top:6px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.sum span{display:block;font-size:12.5px;color:#9DB4CC}
+.sum b{font-size:clamp(22px,3vw,27px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum b.o{color:#FFC57A}
+.toast{position:absolute;right:16px;top:-14px;background:var(--cta);color:var(--ctafg);font-weight:700;font-size:13.5px;border-radius:99px;padding:5px 12px;box-shadow:0 8px 20px rgba(0,0,0,.3);opacity:0;pointer-events:none}
+.toast.an{animation:hoch 1.6s ease-out}
+.rel{position:relative}
+
+.band{background:var(--cta);color:var(--ctafg);overflow:hidden;white-space:nowrap;font-weight:600;padding-block:10px}
+.band div{display:inline-flex;animation:band 40s linear infinite}
+.band span{padding-inline:24px}.band span::before{content:"+";font-weight:700;margin-right:10px}
+
+.leben .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,26px)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:820px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--card2);border-radius:12px;padding:12px 14px}
+.kpi span{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.kpi b{font-size:clamp(22px,2.8vw,30px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi.hot{background:var(--tinte);color:#fff}.kpi.hot span{color:#9DB4CC}.kpi.hot b{color:#FFC57A}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 4px}
+@media(max-width:820px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opts .lb{font-weight:600;font-size:14px;color:var(--mute)}
+.fig{position:relative;height:clamp(260px,38vw,360px);margin-top:12px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:10px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.note{font-size:13.5px;color:var(--mute);margin:12px 0 0}
+
+.ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:820px){.ex{grid-template-columns:minmax(0,1fr)}}
+.ex button{all:unset;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;transition:border-color .15s,transform .15s}
+.ex button:hover,.ex button:focus-visible{border-color:var(--acc);transform:translateY(-2px)}
+.ex h3{font-size:19px}.ex p{margin:0;color:var(--mute);font-size:14.5px;grid-column:1/-1}
+.ex .q{grid-row:1/3;grid-column:2;font-size:38px;font-weight:700;color:var(--acc);line-height:1}
+.ex em{font-style:normal;font-weight:700;color:var(--ink)}
+
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.rule b{display:block;font-size:24px;font-weight:700}
+.rule span{color:var(--mute);font-size:14.5px}
+.rule.r{border-color:var(--hb)}
+.time{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:26px}
+.time div{padding:16px 12px 0 0;border-top:3px solid var(--line);position:relative}
+.time div::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--card);border:3px solid var(--acc)}
+.time div.now::before{background:var(--cta);border-color:var(--cta)}
+.time b{display:block;font-size:17px}.time span{font-size:14px;color:var(--mute)}
+@media(max-width:700px){.time{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}}
+
+.cta{background:var(--tinte0);color:#fff;text-align:center}
+.cta h2{font-size:clamp(30px,4.4vw,48px)}
+.cta p{color:#C4D6EA;max-width:56ch;margin:0 auto 22px}
+.cta .go{justify-content:center}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:8px}
+summary{font-weight:600;cursor:pointer}
+details p{margin:10px 0 0;color:var(--mute)}
+footer{font-size:13px;color:var(--mute);padding-block:24px 40px}
+footer p{max-width:95ch;margin:0}
+
+@keyframes lauf{to{transform:translateY(-50%)}}
+@keyframes fund{0%,18%{opacity:0;transform:scale(.6)}26%,78%{opacity:1;transform:none}90%,100%{opacity:0;transform:scale(.9)}}
+@keyframes rein{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes puls{0%{color:#FFD08A;transform:scale(1.06)}100%{color:#fff;transform:none}}
+@keyframes wach{0%,100%{box-shadow:0 0 0 0 rgba(79,210,139,.5)}50%{box-shadow:0 0 0 6px rgba(79,210,139,0)}}
+@keyframes band{to{transform:translateX(-50%)}}
+@keyframes glanz{0%{transform:translateX(-120%)}40%,100%{transform:translateX(120%)}}
+@keyframes hoch{0%{opacity:0;transform:translateY(10px)}15%,70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-14px)}}
+@media(max-width:900px){.wand{opacity:.6;margin-left:-750px}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="in">
+  <a class="marke" href="#top"><b>Förderrente <i>2027</i></b><span>Das neue<br>Altersvorsorgedepot</span></a>
+  <a class="btn" data-go href="#">Depot eröffnen</a>
+</div></header>
+
+<section class="hero" id="top">
+  <div class="wand" id="wand" aria-hidden="true"></div>
+  <div class="in hgrid">
+    <div>
+      <span class="pill">Gesetz beschlossen · Start am 1. Januar 2027</span>
+      <h1 class="drei"><span>Der Staat zahlt mit.</span><span>Bis zu 540 € im Jahr.</span><span>Plus 300 € je Kind.</span></h1>
+      <p class="hsub">Du sparst in ETFs und Fonds, der Staat bucht Zulagen dazu. Mit 65 bis 70 bekommst du alles als monatliche Auszahlung bis 85 zurück.</p>
+      <div class="zahl"><b id="zZ">0 €</b><span>Zulagen pro Jahr<small>bei deinen Angaben im Förder-Check</small></span></div>
+      <div class="go">
+        <a class="btn" data-go href="#">Jetzt Förderung sichern <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#leben">Meine Rente ansehen</a>
+      </div>
+    </div>
+    <div class="calc rel" id="rechner">
+      <span class="toast" id="toast"></span>
+      <h3>Dein Förder-Check</h3>
+      <p>Drei Angaben, sofort ausgerechnet.</p>
+      <div class="ctl"><label for="age">Dein Alter <output id="oAge"></output></label><input type="range" id="age" min="18" max="62" value="30"></div>
+      <div class="ctl"><label for="mon">Du sparst im Monat <output id="oMon"></output></label><input type="range" id="mon" min="10" max="570" step="5" value="150"></div>
+      <div class="ctl"><span class="lb">Kinder mit Kindergeld</span><div class="chips" data-k="kids"><button type="button" data-v="0">0</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3+</button></div></div>
+      <div class="sum">
+        <div><span>Depot mit <i id="sRet" style="font-style:normal">67</i></span><b id="sV">0 €</b></div>
+        <div><span>Rente bis 85 im Monat</span><b class="o" id="sR">0 €</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"><div id="band"></div></div>
+
+<section class="leben" id="leben"><div class="in">
+  <h2>Dein Weg: ansparen, dann auszahlen bis 85</h2>
+  <p class="lead">Bis zur Rente wächst das Depot aus deinen Beiträgen, den Zulagen und den Erträgen. Ab Rentenbeginn kannst du bis zu 30 % sofort entnehmen, den Rest gibt es monatlich bis zum 85. Geburtstag.</p>
+  <div class="box">
+    <div class="kpis">
+      <div class="kpi"><span>Du zahlst ein</span><b id="kE"></b></div>
+      <div class="kpi"><span>Der Staat legt dazu</span><b id="kZ"></b></div>
+      <div class="kpi"><span id="kVl">Depot zum Rentenbeginn</span><b id="kV"></b></div>
+      <div class="kpi hot"><span id="kRl">Monatlich bis 85</span><b id="kR"></b></div>
+    </div>
+    <div class="opts">
+      <div><span class="lb">Rentenbeginn</span><div class="chips" data-k="ret"><button type="button" data-v="65">65</button><button type="button" data-v="67">67</button><button type="button" data-v="70">70</button></div></div>
+      <div><span class="lb">Sofort entnehmen</span><div class="chips" data-k="lump"><button type="button" data-v="0">nichts</button><button type="button" data-v="15">15 %</button><button type="button" data-v="30">30 %</button></div></div>
+      <div><span class="lb">Anlage (Rendite nach Kosten)</span><div class="chips" data-k="rr"><button type="button" data-v="3">3 %</button><button type="button" data-v="5">5 %</button><button type="button" data-v="7">7 %</button></div></div>
+    </div>
+    <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Depotwert über das Leben: Ansparphase und Auszahlphase bis 85"></svg></div>
+    <div class="leg"><span><i style="background:#0B2542"></i>Deine Einzahlungen</span><span><i style="background:#F29A2E"></i>Zulagen vom Staat</span><span><i style="background:#0B6FBF"></i>Erträge</span><span><i style="background:#5AB0F5"></i>Auszahlphase</span></div>
+    <p class="note" id="nB"></p>
+  </div>
+</div></section>
+
+<section style="background:var(--card);border-block:1px solid var(--line)"><div class="in">
+  <h2>So viel legt der Staat drauf</h2>
+  <p class="lead">Drei typische Fälle. Tippe einen an, dann rechnet die Seite damit weiter.</p>
+  <div class="ex" id="ex"></div>
+</div></section>
+
+<section><div class="in">
+  <h2>Die Regeln in einem Blick</h2>
+  <p class="lead">Grundlage ist das Altersvorsorgereformgesetz. Die neue Förderung gilt für Beiträge ab dem 1. Januar 2027.</p>
+  <div class="rules">
+    <div class="rule"><b>50 % + 25 %</b><span>Grundzulage: 50 % auf die ersten 360 € im Jahr, 25 % auf den Rest bis 1.800 €. Höchstens 540 €.</span></div>
+    <div class="rule"><b>300 € je Kind</b><span>Kinderzulage: 100 % des Beitrags, höchstens 300 € pro Kind mit Kindergeld.</span></div>
+    <div class="rule"><b>200 € Bonus</b><span>einmalig für alle, die zu Beginn des Beitragsjahres jünger als 25 sind.</span></div>
+    <div class="rule"><b>ab 10 € im Monat</b><span>Mindestens 120 € Eigenbeitrag im Jahr, höchstens 6.840 €. Gefördert werden die ersten 1.800 €.</span></div>
+    <div class="rule r"><b>65 bis 70</b><span>Die Auszahlung beginnt frühestens mit 65 und spätestens mit 70.</span></div>
+    <div class="rule r"><b>30 % sofort</b><span>Zu Rentenbeginn kannst du bis zu 30 % des Kapitals auf einmal entnehmen.</span></div>
+    <div class="rule r"><b>bis 85</b><span>Der Rest fließt als Auszahlplan mindestens bis zum 85. Geburtstag. Alternativ geht eine lebenslange Rente.</span></div>
+    <div class="rule"><b>max. 1 % Kosten</b><span>im Standarddepot. Auszahlungen werden im Alter versteuert, oft mit niedrigerem Steuersatz.</span></div>
+  </div>
+  <div class="time">
+    <div><b>27.03.2026</b><span>Bundestag beschließt</span></div>
+    <div><b>08.05.2026</b><span>Bundesrat stimmt zu</span></div>
+    <div><b>29.05.2026</b><span>im Bundesgesetzblatt</span></div>
+    <div class="now"><b>01.01.2027</b><span>Förderung startet</span></div>
+  </div>
+</div></section>
+
+<section class="cta"><div class="in">
+  <h2>Jedes Jahr ohne Depot ist verschenkte Zulage.</h2>
+  <p>Die Zulagen gibt es Jahr für Jahr. Wer später startet, holt verpasste Jahre nicht nach. Eröffne dein Altersvorsorgedepot über den Link und leg los.</p>
+  <div class="go"><a class="btn" data-go href="#">Zum Altersvorsorgedepot <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div></section>
+
+<section><div class="in">
+  <h2>Häufige Fragen</h2>
+  <details><summary>Ist das der Nachfolger der Riester-Rente?</summary><p>Ja. Für neue Verträge ersetzt die neue geförderte Altersvorsorge ab 2027 das Riester-System. Statt teurer Garantien darfst du im Altersvorsorgedepot in Fonds und ETFs anlegen.</p></details>
+  <details><summary>Was passiert in der Rentenphase genau?</summary><p>Zwischen 65 und 70 beginnt die Auszahlung. Bis zu 30 % kannst du dir sofort auszahlen lassen, der Rest bleibt angelegt und wird in monatlichen Raten mindestens bis 85 ausgezahlt. Ist mit 85 noch etwas übrig, bekommst du den Rest. Wer eine Auszahlung bis zum Lebensende will, wählt eine lebenslange Rente.</p></details>
+  <details><summary>Wer bekommt die Zulagen?</summary><p>Grundsätzlich alle, die in der gesetzlichen Rente pflichtversichert sind, dazu Beamte und weitere Gruppen. Ob du dazugehörst, prüft der Anbieter beim Abschluss.</p></details>
+  <details><summary>Kann ich vor der Rente an das Geld?</summary><p>Das Geld ist fürs Alter gedacht. Wer vorher kündigt, muss Zulagen und Steuervorteile in der Regel zurückzahlen. Lass dich dazu beim Abschluss beraten.</p></details>
+</div></section>
+
+<footer><div class="in">
+  <p><b>Wichtige Hinweise:</b> Die Berechnung ist ein vereinfachtes Beispiel und keine Anlage- oder Steuerberatung. Zulagen nach dem Altersvorsorgereformgesetz (BGBl. 2026 I Nr. 156), Stand Dezember 2026. Angenommen: gleichbleibende Beiträge, Zulagen jährlich gutgeschrieben, Kinderzulage je Kind für 18 Jahre, feste Rendite nach Kosten in der Ansparphase und 3 % in der Auszahlphase, gleichbleibende Monatsrate bis 85. Steuern, Sonderausgabenabzug und Inflation sind nicht berücksichtigt, die Beträge sind brutto. Wertpapiere schwanken, das Ergebnis kann deutlich höher oder niedriger ausfallen. Maßgeblich sind die Unterlagen des Anbieters.</p>
+</div></footer>
+
+<script>
+{
+const LINK="https://secure-depot.de/altersvorsorgedepot/?ref=a02e8402-f3ee-458e-9378-2c66bdbe48ca";
+document.querySelectorAll('[data-go]').forEach(a=>{a.href=LINK;a.target="_blank";a.rel="noopener"});
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const eur=v=>Math.round(v).toLocaleString('de-DE')+' €';
+const big=v=>v>=1e6?(v/1e6).toLocaleString('de-DE',{maximumFractionDigits:2})+' Mio. €':eur(Math.round(v/100)*100);
+const KIDYRS=18,PAYR=.03;
+
+// Belegwand
+const bel=[["Grundzulage","Beitragsjahr 2027","+540 €","#5AB0F5"],["Kinderzulage","Kind 1","+300 €","#3CC9B8"],["Einsteigerbonus","unter 25","+200 €","#B79AF0"],["Eigenbeitrag","150 € im Monat","",""],["Kinderzulage","Kind 2","+300 €","#3CC9B8"],["Auszahlplan","monatlich bis 85","",""],["Grundzulage","50 % auf 360 €","+180 €","#5AB0F5"],["Entnahme","zu Rentenbeginn","30 %","#B79AF0"],["Depot","ETF Welt","",""]];
+$('wand').innerHTML=Array.from({length:7},(_,c)=>{const one=Array.from({length:9},(_,k)=>{const b=bel[(k+c*2)%bel.length];return`<div class="bl"><i style="--k:${b[3]||'#5AB0F5'}"></i><b>${b[0]}</b><span>${b[1]}</span><u></u><u style="width:62%"></u>${b[2]?`<em style="--d:${((k*1.7+c*1.1)%8).toFixed(1)}s">${b[2]}</em>`:''}</div>`}).join('');return`<div class="sp" style="--t:${46+c*7}s">${one+one}</div>`}).join('');
+const facts=["540 € Grundzulage im Jahr","300 € je Kind","200 € Bonus unter 25","ab 10 € im Monat","30 % Entnahme zu Rentenbeginn","Auszahlung bis 85","ETFs und Fonds","max. 1 % Kosten im Standarddepot"];
+$('band').innerHTML=[...facts,...facts].map(f=>`<span>${f}</span>`).join('');
+
+// Regeln
+function zul(E,kids,age){if(E<120)return{g:0,k:0,b:0};
+  return{g:.5*Math.min(E,360)+.25*Math.max(0,Math.min(E,1800)-360),k:kids*Math.min(E,300),b:age<25?200:0}}
+const S={kids:0,ret:67,lump:30,rr:5};
+function sim(){const age=+$('age').value,mon=+$('mon').value,E=Math.min(mon*12,6840),r=S.rr/100,n=S.ret-age;
+  let v=0,e=0,z=0;const acc=[{a:age,e:0,z:0,v:0}];
+  for(let y=1;y<=n;y++){const q=zul(E,y<=KIDYRS?S.kids:0,age),add=q.g+q.k+(y===1?q.b:0);v=v*(1+r)+E*(1+r/2)+add;e+=E;z+=add;acc.push({a:age+y,e,z,v})}
+  const C=v,L=C*S.lump/100,m=(85-S.ret)*12,i=PAYR/12,rate=(C-L)*i/(1-Math.pow(1+i,-m));
+  const pay=[{a:S.ret,v:C-L}];let w=C-L;for(let k=1;k<=m;k++){w=w*(1+i)-rate;if(k%12===0)pay.push({a:S.ret+k/12,v:Math.max(0,w)})}
+  return{age,mon,E,first:zul(E,S.kids,age),acc,pay,C,L,rate,e,z,tot:L+rate*m}}
+
+// Zähler
+function count(el,to,fmt,ms=850){if(reduce){el.textContent=fmt(to);return}
+  const from=+el.dataset.v||0;el.dataset.v=to;if(from===to){el.textContent=fmt(to);return}const t0=performance.now();
+  const st=t=>{const k=Math.min(1,(t-t0)/ms),q=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*q);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+
+// Lebenskurve
+const fig=$('fig'),svg=$('chart');let R=null,anim=true;
+function draw(){if(!R)return;const W=fig.clientWidth,H=fig.clientHeight,sm=W<520,a0=R.age,a1=85;
+  const mx=Math.max(R.C,1),L=sm?6:56,Rt=10,T=26,B=28,x=a=>L+(a-a0)/(a1-a0)*(W-L-Rt),y=v=>T+(1-v/mx)*(H-T-B);
+  const P=R.acc,band=(f,g)=>'M'+P.map(p=>`${x(p.a)},${y(f(p))}`).join(' L')+' L'+P.slice().reverse().map(p=>`${x(p.a)},${y(g(p))}`).join(' L')+'Z';
+  const Q=R.pay,pa='M'+x(S.ret)+','+y(0)+' L'+Q.map(p=>`${x(p.a)},${y(p.v)}`).join(' L')+' L'+x(85)+','+y(0)+'Z';
+  let g='';for(let k=0;k<=4;k++){const v=mx*k/4;g+=`<line x1="${L}" x2="${W-Rt}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/>`+(sm?'':`<text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v>=1e6?(v/1e6).toLocaleString('de-DE',{maximumFractionDigits:1})+' Mio':Math.round(v/1000)+' T'}</text>`)}
+  let xl='';const st=(a1-a0)>40?10:5;for(let a=Math.ceil(a0/st)*st;a<=a1;a+=st)if(Math.abs(a-S.ret)>2)xl+=`<text x="${x(a)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${a}</text>`;
+  xl+=`<text x="${x(S.ret)}" y="${H-8}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${S.ret}</text>`;
+  const xr=x(S.ret),lumpY=y(R.C-R.L);
+  const lbl=(t,X,anchor)=>`<text x="${X}" y="14" text-anchor="${anchor}" font-size="12.5" font-weight="700" fill="var(--mute)">${t}</text>`;
+  svg.innerHTML=`<defs><clipPath id="cp"><rect id="cr" x="0" y="0" width="${anim?0:W}" height="${H}"/></clipPath></defs>${g}
+  <line x1="${xr}" x2="${xr}" y1="${T-6}" y2="${H-B}" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".5"/>
+  ${lbl('Ansparphase',Math.max(L,xr-8),'end')}${lbl('Rente bis 85',xr+8,'start')}
+  <g clip-path="url(#cp)"><path d="${band(p=>p.v,p=>p.e+p.z)}" fill="#0B6FBF"/><path d="${band(p=>p.e+p.z,p=>p.e)}" fill="#F29A2E"/><path d="${band(p=>p.e,()=>0)}" fill="#0B2542"/>
+  <path d="${pa}" fill="#5AB0F5" opacity=".9"/>
+  ${R.L>0?`<line x1="${xr}" x2="${xr}" y1="${y(R.C)}" y2="${lumpY}" stroke="#F29A2E" stroke-width="4"/><text x="${xr+8}" y="${(y(R.C)+lumpY)/2+4}" font-size="12.5" font-weight="700" fill="var(--ink)">${sm?'':'Entnahme '}${big(R.L)}</text>`:''}
+  <circle cx="${xr}" cy="${y(R.C)}" r="6" fill="#fff" stroke="#F29A2E" stroke-width="3"/></g>${xl}`;
+  if(anim){anim=false;const cr=svg.querySelector('#cr');if(reduce){cr.setAttribute('width',W);return}
+    const t0=performance.now(),go=t=>{const k=Math.min(1,(t-t0)/1400);cr.setAttribute('width',W*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(go)};requestAnimationFrame(go)}}
+const ro=new ResizeObserver(draw);ro.observe(fig);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){anim=true;draw();io.disconnect()}}),{threshold:.3});io.observe(fig);
+
+// Rechnen
+let lastZ=null;
+function calc(){['age','mon'].forEach(i=>{const el=$(i);el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%')});
+  document.querySelectorAll('.chips').forEach(c=>c.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S[c.dataset.k])));
+  R=sim();const zt=R.first.g+R.first.k;
+  $('oAge').textContent=R.age+' Jahre';$('oMon').textContent=eur(R.mon);
+  const zz=$('zZ');count(zz,zt,eur);if(lastZ!==null&&lastZ!==zt&&!reduce){zz.classList.remove('puls');void zz.offsetWidth;zz.classList.add('puls')}
+  if(lastZ!==null&&zt>lastZ&&!reduce){const t=$('toast');t.textContent='+ '+eur(zt-lastZ)+' Zulage';t.classList.remove('an');void t.offsetWidth;t.classList.add('an')}
+  lastZ=zt;
+  $('sRet').textContent=S.ret;count($('sV'),R.C,big);count($('sR'),R.rate,eur);
+  count($('kE'),R.e,big);count($('kZ'),R.z,big);$('kVl').textContent='Depot mit '+S.ret;count($('kV'),R.C,big);count($('kR'),R.rate,eur);
+  $('kRl').textContent=`Monatlich von ${S.ret} bis 85`;
+  const q=R.E?Math.round(zt/R.E*100):0;
+  $('nB').textContent=`${R.E>1800?'Gefördert werden 1.800 € im Jahr, der Rest wächst ungefördert mit. ':''}Förderquote ${q} % auf deinen Beitrag${R.first.b?', dazu 200 € Einsteigerbonus':''}. Insgesamt fließen ${big(R.tot)} an dich zurück${R.L?`, davon ${big(R.L)} sofort zu Rentenbeginn`:''}. Beispielrechnung, brutto vor Steuern.`;
+  draw()}
+['age','mon'].forEach(i=>$(i).addEventListener('input',calc));
+document.querySelectorAll('.chips').forEach(c=>c.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;S[c.dataset.k]=+b.dataset.v;if(c.dataset.k!=='kids')anim=true;calc()}));
+calc();
+
+// Beispiele
+const ex=[{t:"Azubi mit 22",age:22,mon:30,kids:0,d:"spart 30 € im Monat"},{t:"Familie, 2 Kinder",age:34,mon:50,kids:2,d:"spart 50 € im Monat"},{t:"Berufstätig mit 45",age:45,mon:150,kids:0,d:"spart 150 € im Monat"}];
+$('ex').innerHTML=ex.map((e,i)=>{const z=zul(e.mon*12,e.kids,e.age),t=z.g+z.k;
+  return`<button type="button" data-i="${i}"><h3>${e.t}</h3><span class="q">${Math.round(t/(e.mon*12)*100)} %</span><p>${e.d}. Der Staat legt <em>${eur(t)}</em> im Jahr dazu${z.b?', plus einmalig <em>200 €</em>':''}.</p></button>`}).join('');
+$('ex').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const e=ex[+b.dataset.i];
+  $('age').value=e.age;$('mon').value=e.mon;S.kids=e.kids;anim=true;calc();$('top').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+}
+</script>
+</body>
+</html>
